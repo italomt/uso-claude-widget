@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uso do Claude · widget pro iPhone</title>
+<meta name="description" content="Veja o uso do Claude de todas as suas contas em widgets no iPhone e no iPad.">
+<style>
+:root{--fundo:#0d0d0f;--cartao:#1c1c1e;--texto:#f5f4ef;--apagado:#9b9a94;--laranja:#d97757}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.5 -apple-system,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 16px 60px}
+h1{font-size:36px;line-height:1.1;margin:0 0 10px}.sub{color:var(--apagado);font-size:18px;margin:0 0 26px}
+img{width:100%;border-radius:16px;display:block;margin:18px 0}
+.passo{display:flex;gap:14px;background:var(--cartao);border-radius:18px;padding:16px;margin-bottom:12px}
+.n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--laranja);color:#000;font-weight:800;display:flex;align-items:center;justify-content:center}
+.passo b{display:block;font-size:17px}.passo p{margin:4px 0 0;color:#c7c6c1}
+a{color:var(--laranja)}
+button{margin-top:10px;border:0;border-radius:12px;background:var(--laranja);color:#000;font:700 16px -apple-system;padding:12px 18px}
+pre{background:#000;border:1px solid #2c2c2e;border-radius:12px;padding:12px;font-size:12px;overflow:auto;max-height:180px;color:#c7c6c1;white-space:pre-wrap}
+h2{margin:34px 0 8px}.aviso{background:#2a1d17;border:1px solid #d9775744;border-radius:16px;padding:14px 16px;color:#c7c6c1;font-size:14px;margin-top:26px}
+footer{color:var(--apagado);font-size:13px;margin-top:30px}
+</style></head><body><main>
+<h1>Uso do Claude</h1>
+<p class="sub">O uso de todas as suas contas do Claude em widgets no iPhone e no iPad: a sessão de 5 horas em destaque e a semana logo depois.</p>
+<img src="imagens/modelos-medio.png" alt="Widgets no tamanho médio">
+<h2>Instalar</h2>
+<div class="passo"><div class="n">1</div><div><b>Instale o Scriptable</b><p>É grátis: <a href="https://apps.apple.com/app/scriptable/id1405459188">abrir na App Store</a>.</p></div></div>
+<div class="passo"><div class="n">2</div><div><b>Copie o instalador</b><p>Toque no botão abaixo.</p><button id="copiar">Copiar instalador</button><pre id="codigo">// Instalador do Uso do Claude (widgets de uso do Claude pro Scriptable)
+// Cole este código num script novo do Scriptable e toque em ▶. Pra atualizar depois, rode de novo.
+const URL = &quot;https://raw.githubusercontent.com/italomt/uso-claude-widget/main/Uso%20do%20Claude.js&quot;
+const codigo = await new Request(URL).loadString()
+if (!codigo.includes(&quot;const MODO = \&quot;local\&quot;&quot;)) throw new Error(&quot;Não consegui baixar o script. Confira a internet e tente de novo.&quot;)
+const fm = module.filename.includes(&quot;/Mobile Documents/&quot;) ? FileManager.iCloud() : FileManager.local()
+const pasta = module.filename.replace(/\/[^/]+$/, &quot;&quot;)
+fm.writeString(fm.joinPath(pasta, &quot;Uso do Claude.js&quot;), codigo)
+const a = new Alert()
+a.title = &quot;Pronto!&quot;
+a.message = &quot;O script \&quot;Uso do Claude\&quot; foi instalado. Ao abrir, ele mostra o passo a passo e pede pra você entrar na sua conta do Claude.&quot;
+a.addAction(&quot;Abrir agora&quot;)
+a.addCancelAction(&quot;Depois&quot;)
+if (await a.presentAlert() === 0) Safari.open(&quot;scriptable:///run/&quot; + encodeURIComponent(&quot;Uso do Claude&quot;))
+Script.complete()
+</pre></div></div>
+<div class="passo"><div class="n">3</div><div><b>Cole no Scriptable e toque em ▶</b><p>Abra o Scriptable, toque em <b style="display:inline;font-size:inherit">+</b>, cole o código e toque em ▶. O script <b style="display:inline;font-size:inherit">Uso do Claude</b> aparece na lista e, ao abrir, mostra o passo a passo e pede pra entrar na sua conta do Claude.</p></div></div>
+<h2>O que cada cor quer dizer</h2>
+<img src="imagens/cores.png" alt="Verde folga, azul no ritmo, laranja acima do ritmo, vermelho 90% ou mais">
+<h2>Modelos</h2>
+<img src="imagens/grandes.png" alt="Widgets grandes"><img src="imagens/pequenos.png" alt="Widgets pequenos">
+<img src="imagens/tela-bloqueada.png" alt="Widgets da tela bloqueada">
+<div class="aviso"><b>Privacidade:</b> o login fica só no Chaveiro do seu iPhone e a consulta vai direto à Anthropic. Nada passa por outro servidor.<br><br><b>Aviso:</b> a leitura do uso usa o mesmo caminho do Claude Code, que não é oficial pra apps de terceiros. Pode parar de funcionar se a Anthropic mudar algo. Projeto sem ligação com a Anthropic.</div>
+<footer>Código aberto (MIT): <a href="https://github.com/italomt/uso-claude-widget">github.com/italomt/uso-claude-widget</a></footer>
+</main><script>
+document.getElementById("copiar").onclick = async () => {
+  const t = document.getElementById("codigo").textContent, b = document.getElementById("copiar")
+  try { await navigator.clipboard.writeText(t); b.textContent = "Copiado! Agora cole no Scriptable" }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById("codigo")); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Selecionado: toque em Copiar" }
+}
+</script></body></html>
