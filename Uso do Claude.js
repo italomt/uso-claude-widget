@@ -1079,8 +1079,8 @@ function montarRedondo() {
   // tudo centralizado: linha com espaço dos dois lados
   const meio = (t, f, op = 1) => { const l = w.addStack(); l.addSpacer(); const x = texto(l, t, f, BRANCO); x.textOpacity = op; x.minimumScaleFactor = 0.6; l.addSpacer() }
   w.addSpacer()
-  meio(`${c["5h"].pct}`, F.boldRoundedSystemFont(20))
-  meio((c["5h"].pct >= 90 ? "⚠︎ " : "") + (c.nome.includes(" ") ? c.nome.split(" ")[0].slice(0, 5) : c.nome.slice(0, 6)), F.mediumSystemFont(9), 0.85)
+  meio(`${c["5h"].pct}${c["5h"].pct >= 90 ? "!" : ""}`, F.boldRoundedSystemFont(20))
+  meio(c.nome.includes(" ") ? c.nome.split(" ").map(x => x[0]).join("").toUpperCase() : c.nome.slice(0, 5), F.semiboldSystemFont(9), 0.85)
   w.addSpacer()
   return w
 }
