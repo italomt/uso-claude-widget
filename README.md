@@ -18,7 +18,7 @@ Na primeira vez que você abrir o **Uso do Claude**, ele mostra o passo a passo 
 
 - **Pôr o widget:** segure num espaço vazio da tela inicial › Editar › Adicionar widget › Scriptable. Toque no widget e, em **Script**, escolha o modelo: `Claude · Cartões`, `Claude · Anéis`, `Claude · Barras`, `Claude · Números` ou `Claude · Qual usar`.
 - **Escolher as contas de cada modelo:** no app, `Uso do Claude` › **Configurar widgets**. Sem marcar nada, aparecem todas.
-- **Tela bloqueada:** use `Uso do Claude` no retangular e `Claude ◯ nome da conta` no redondo.
+- **Tela bloqueada:** use `Uso do Claude` no retangular e `Claude ◯ nome da conta` no redondo. Na linha acima do relógio, `Uso do Claude` mostra a conta em uso agora; `Claude ◯ nome da conta` mostra sempre aquela conta.
 - **Ver todos os modelos antes:** `Uso do Claude` › **Galeria de modelos**.
 
 | Tamanho grande | Tela bloqueada |

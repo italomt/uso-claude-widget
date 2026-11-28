@@ -1087,11 +1087,17 @@ function montarRedondo() {
 
 // Linha (acima do relógio): semana de cada conta, curtinho
 function montarLinha() {
-  // Linha acima do relógio: cabe pouco (~20 letras). Sigla curta + semana: "MT65 P75 T95 M95"
+  // Linha acima do relógio: UMA conta. Com "Claude ◯ conta" na lista Script, é essa; senão, a conta atual
+  // (a sessão aberta mais recente: a janela de 5h que zera mais tarde começou por último).
   const w = new ListWidget()
-  const sigla = n => n.includes(" ") ? n.split(/\s+/).map(x => x[0].toUpperCase()).join("") : n[0].toUpperCase()
-  const t = contas.filter(c => c["5h"]).map(c => `${sigla(c.nome)}${c["5h"].pct}`).join(" ")
-  texto(w, t || "Claude: sem dados", F.semiboldSystemFont(12), BRANCO)
+  const ativas = contas.filter(c => c["5h"])
+  const abertas = ativas.filter(c => c["5h"].zera).sort((a, b) => new Date(b["5h"].zera) - new Date(a["5h"].zera))
+  const c = (FIXO && FIXO.conta && acharConta(FIXO.conta)) || abertas[0] || ativas[0]
+  if (!c) { texto(w, "Claude: sem dados", F.systemFont(12), BRANCO); return w }
+  const d = c["5h"], icone = ["○", "◔", "◑", "◕", "●"][Math.min(4, Math.round(d.pct / 25))]
+  const t = !d.zera ? `○ ${c.nome} livre · sem ${c.semana.pct}%`
+    : `${icone} ${c.nome} ${d.pct}%${d.pct >= 90 ? "!" : ""} · zera ${hora(d.zera)}`
+  texto(w, t, F.semiboldSystemFont(12), BRANCO).minimumScaleFactor = 0.8
   return w
 }
 
