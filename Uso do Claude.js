@@ -394,9 +394,16 @@ function nomeIgual(pilha, c, base, largura) {
   return t
 }
 
+// Nome curto: até 14 letras; nome maior vira as primeiras palavras que cabem
+function nomeCurto(n, max = 14) {
+  if (n.length <= max) return n
+  let r = ""
+  for (const p of n.split(/\s+/)) { if ((r + " " + p).trim().length > max) break; r = (r + " " + p).trim() }
+  return r || n.slice(0, max)
+}
 function nomeConta(pilha, c, tamanhoFonte) {
-  const t = texto(pilha, c.nome, F.semiboldSystemFont(tamanhoFonte), TEXTO)
-  t.minimumScaleFactor = 0.7 // encolhe o nome em vez de cortar com "..."
+  const t = texto(pilha, nomeCurto(c.nome, 18), F.semiboldSystemFont(tamanhoFonte), TEXTO)
+  t.minimumScaleFactor = 0.6 // encolhe o nome em vez de cortar com "..."
   return t
 }
 
@@ -993,8 +1000,25 @@ function montarNumerosUma(tamanho, c) {
   return w
 }
 
+// Sem dados pra mostrar: explica o que fazer, em vez de widget em branco
+function montarVazio(tamanho) {
+  const w = fundoWidget(12)
+  const semRede = !!dados.erro, caidas = contas.filter(c => !c["5h"])
+  texto(w, "Uso do Claude", F.boldSystemFont(tamanho === "small" ? 12 : 14), LARANJA)
+  w.addSpacer()
+  const t1 = semRede ? "Sem conexão" : caidas.length ? "Entre de novo na conta" : "Nenhuma conta ainda"
+  const t2 = semRede ? "Mostro de novo assim que a internet voltar." : caidas.length
+    ? `${caidas.map(c => c.nome).join(", ")}: abra o Uso do Claude › Contas.` : "Abra o Uso do Claude no app pra entrar na sua conta."
+  texto(w, t1, F.boldSystemFont(tamanho === "small" ? 15 : 18), TEXTO).minimumScaleFactor = 0.7
+  w.addSpacer(4)
+  const d = texto(w, t2, F.systemFont(tamanho === "small" ? 10 : 12), APAGADO); d.lineLimit = 3
+  w.addSpacer()
+  return w
+}
+
 function montarModelo(tamanho, modelo) {
   const ativas = contas.filter(c => c["5h"])
+  if (!ativas.length) return montarVazio(tamanho)
   if (ativas.length === 1 && modelo === "barras") return montarBarrasUma(tamanho, ativas[0])
   if (ativas.length === 1 && modelo === "numeros") return montarNumerosUma(tamanho, ativas[0])
   if (ativas.length === 1 && modelo === "melhor") return montarUma(tamanho, ativas[0], "USE AGORA")
@@ -1045,7 +1069,7 @@ function montarRetangular() {
   for (const c of contas.slice(0, 4)) {
     const l = w.addStack(); l.centerAlignContent()
     const n = l.addStack(); n.size = new Size(NOME, 0)
-    const t = texto(n, c.nome, fonte, BRANCO); t.minimumScaleFactor = 0.85
+    const t = texto(n, nomeCurto(c.nome), fonte, BRANCO); t.minimumScaleFactor = 0.6
     n.addSpacer()
     if (!c["5h"]) { const s = l.addStack(); s.size = new Size(SES + SEM, 0); s.addSpacer(); texto(s, "logar", F.systemFont(11), BRANCO); continue }
     celula(l, SES, c["5h"])
@@ -1061,7 +1085,7 @@ function montarRedondo() {
   const pr = presetDoParametro()
   const c = (pr && pr.contas && acharConta(pr.contas[0])) || acharConta(PARAM) || contas[0]
   const w = new ListWidget()
-  if (!c || !c.semana) { texto(w, "?", F.boldSystemFont(14), BRANCO); return w }
+  if (!c || !c["5h"]) { const l = w.addStack(); l.addSpacer(); texto(l, dados.erro ? "sem rede" : "entrar", F.semiboldSystemFont(10), BRANCO); l.addSpacer(); return w }
   const tam = 64, ctx = new DrawContext()
   ctx.size = new Size(tam, tam); ctx.opaque = false; ctx.respectScreenScale = true
   const raio = tam / 2 - 4, centro = new Point(tam / 2, tam / 2)
@@ -1088,16 +1112,15 @@ function montarRedondo() {
 // Linha (acima do relógio): semana de cada conta, curtinho
 function montarLinha() {
   // Linha acima do relógio: UMA conta. Com "Claude ◯ conta" na lista Script, é essa; senão, a conta atual
-  // (a sessão aberta mais recente: a janela de 5h que zera mais tarde começou por último).
+  // (a sessão aberta mais recente: a janela de 5h que zera mais tarde começou por último). Cabe ~24 letras.
   const w = new ListWidget()
   const ativas = contas.filter(c => c["5h"])
   const abertas = ativas.filter(c => c["5h"].zera).sort((a, b) => new Date(b["5h"].zera) - new Date(a["5h"].zera))
   const c = (FIXO && FIXO.conta && acharConta(FIXO.conta)) || abertas[0] || ativas[0]
-  if (!c) { texto(w, "Claude: sem dados", F.systemFont(12), BRANCO); return w }
-  const d = c["5h"], icone = ["○", "◔", "◑", "◕", "●"][Math.min(4, Math.round(d.pct / 25))]
-  const t = !d.zera ? `○ ${c.nome} livre · sem ${c.semana.pct}%`
-    : `${icone} ${c.nome} ${d.pct}%${d.pct >= 90 ? "!" : ""} · zera ${hora(d.zera)}`
-  texto(w, t, F.semiboldSystemFont(12), BRANCO).minimumScaleFactor = 0.8
+  if (!c) { texto(w, dados.erro ? "Claude: sem conexão" : "Claude: entre na conta", F.systemFont(12), BRANCO); return w }
+  const d = c["5h"], nome = nomeCurto(c.nome, 9), icone = ["○", "◔", "◑", "◕", "●"][Math.min(4, Math.round(d.pct / 25))]
+  const t = !d.zera ? `○ ${nome} livre` : `${icone} ${nome} ${d.pct}%${d.pct >= 90 ? "!" : ""} · ${hora(d.zera)}`
+  texto(w, t, F.semiboldSystemFont(12), BRANCO)
   return w
 }
 
