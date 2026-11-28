@@ -1150,7 +1150,7 @@ function painelHTML() {
   const ordem = [...lista].sort((a, b) => (a["5h"].pct >= 90) - (b["5h"].pct >= 90) || a.semana.pct - b.semana.pct)
   const m = ordem[0]
   const topo = m ? `<div class="use"><div><div class="k">USE AGORA</div><div class="n">${m.nome}</div></div>
-    <div class="dir"><b style="color:${COR_RITMO[ritmo(m.semana, "semana").estado]}">${100 - m.semana.pct}%</b><span>sobra na semana</span></div></div>` : ""
+    <div class="dir"><b style="color:${COR_RITMO[ritmo(m["5h"], "sessao").estado]}">${m["5h"].pct}%</b><span>sessão · semana ${m.semana.pct}%</span></div></div>` : ""
   const cartoes = dados.erro ? `<p class="fraco">${dados.erro}</p>` : contas.map(c => `<div class="card">
     <div class="cab"><b>${c.nome}</b><span>${(c.plano || "").toUpperCase()}</span>${c.ok === false ? '<span class="velho">dado antigo</span>' : ""}</div>
     ${c["5h"] ? `<div class="par">${metade("Sessão", c["5h"], "sessao")}${metade("Semana", c.semana, "semana")}</div>` : '<p class="fraco">Precisa logar de novo</p>'}</div>`).join("")

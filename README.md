@@ -44,6 +44,38 @@ O uso é lido no máximo a cada 5 minutos, e o iPhone redesenha o widget quando 
 
 Pra atualizar o script quando sair versão nova, rode o instalador de novo.
 
+## Todos os modelos
+
+Cada modelo nos três tamanhos (pequeno, médio e grande). As contas das imagens são inventadas.
+
+### Cartões
+![Cartões](imagens/modelo-cartoes.png)
+
+### Anéis (sessão no anel cheio, semana no tracejado)
+![Anéis](imagens/modelo-aneis.png)
+
+### Barras
+![Barras](imagens/modelo-barras.png)
+
+### Números
+![Números](imagens/modelo-numeros.png)
+
+### Qual usar agora (a conta com mais folga em destaque)
+![Qual usar agora](imagens/modelo-qual-usar.png)
+
+### Com duas contas
+![Duas contas](imagens/duas-contas.png)
+
+### No iPad
+![iPad](imagens/ipad.png)
+
+### Painel completo e "Como usar"
+Tocando no widget abre o painel completo; o "Como usar" aparece na primeira vez.
+
+| Painel completo | Como usar |
+| --- | --- |
+| ![Painel](imagens/painel.png) | ![Como usar](imagens/como-usar.png) |
+
 ## Privacidade
 
 - O login fica **só no Chaveiro do seu iPhone**.
