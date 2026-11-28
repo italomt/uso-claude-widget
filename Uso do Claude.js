@@ -1051,11 +1051,6 @@ function montarRetangular() {
   const num = F.boldRoundedSystemFont(13)
   const celula = (l, larg, d) => {
     const s = l.addStack(); s.size = new Size(larg, 0); s.centerAlignContent(); s.addSpacer()
-    if (d && d.pct >= 90) {
-      const sim = SFSymbol.named("exclamationmark.triangle.fill"); sim.applyFont(F.boldSystemFont(9))
-      const im = s.addImage(sim.image); im.imageSize = new Size(10, 10); im.tintColor = BRANCO
-      s.addSpacer(1)
-    }
     texto(s, d ? String(d.pct) : "-", num, BRANCO)
   }
   const rotulo = (l, larg, t) => {
@@ -1103,7 +1098,7 @@ function montarRedondo() {
   // tudo centralizado: linha com espaço dos dois lados
   const meio = (t, f, op = 1) => { const l = w.addStack(); l.addSpacer(); const x = texto(l, t, f, BRANCO); x.textOpacity = op; x.minimumScaleFactor = 0.6; l.addSpacer() }
   w.addSpacer()
-  meio(`${c["5h"].pct}${c["5h"].pct >= 90 ? "!" : ""}`, F.boldRoundedSystemFont(20))
+  meio(`${c["5h"].pct}`, F.boldRoundedSystemFont(20))
   meio(c.nome.includes(" ") ? c.nome.split(" ").map(x => x[0]).join("").toUpperCase() : c.nome.slice(0, 5), F.semiboldSystemFont(9), 0.85)
   w.addSpacer()
   return w
@@ -1118,8 +1113,8 @@ function montarLinha() {
   const abertas = ativas.filter(c => c["5h"].zera).sort((a, b) => new Date(b["5h"].zera) - new Date(a["5h"].zera))
   const c = (FIXO && FIXO.conta && acharConta(FIXO.conta)) || abertas[0] || ativas[0]
   if (!c) { texto(w, dados.erro ? "Claude: sem conexão" : "Claude: entre na conta", F.systemFont(12), BRANCO); return w }
-  const d = c["5h"], nome = nomeCurto(c.nome, 9), icone = ["○", "◔", "◑", "◕", "●"][Math.min(4, Math.round(d.pct / 25))]
-  const t = !d.zera ? `○ ${nome} livre` : `${icone} ${nome} ${d.pct}%${d.pct >= 90 ? "!" : ""} · ${hora(d.zera)}`
+  const d = c["5h"], nome = nomeCurto(c.nome, 9)
+  const t = !d.zera ? `${nome} livre · sem ${c.semana.pct}%` : `${nome} ${d.pct}% · ${hora(d.zera)}`
   texto(w, t, F.semiboldSystemFont(12), BRANCO)
   return w
 }
