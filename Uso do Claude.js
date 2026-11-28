@@ -1036,10 +1036,8 @@ function montarModelo(tamanho, modelo) {
   return montarTelaInicial(tamanho)
 }
 
-// Tela bloqueada: o iOS pinta tudo num tom só, então 90% ou mais ganha ⚠︎ em vez de vermelho
+// Tela bloqueada: o iOS pinta tudo num tom só; só números, sem símbolos (pedido)
 const BRANCO = Color.white()
-const alerta = d => d && d.pct >= 90 ? "⚠︎ " : ""
-const curto = d => d ? `${alerta(d)}${d.pct}%` : "-"
 
 // Retangular: todas as contas, uma linha cada ("Trabalho   9  61")
 function montarRetangular() {
