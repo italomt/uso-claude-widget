@@ -76,9 +76,34 @@ Tocando no widget abre o painel completo; o "Como usar" aparece na primeira vez.
 | --- | --- |
 | ![Painel](imagens/painel.png) | ![Como usar](imagens/como-usar.png) |
 
+## No Mac (barra de menu)
+
+> **Versão nova (30/11/2026).** Se algo não funcionar, abra uma [issue](https://github.com/italomt/uso-claude-widget/issues).
+
+Um app pequeno pra barra de menu do Mac, com o mesmo visual e as mesmas cores do widget. Na barra fica a porcentagem da conta mais cheia (ou da que você marcar), e clicando abre o resumo de todas as contas com a sessão de 5 horas, a semana, o ritmo e a hora em que cada uma zera.
+
+<img src="imagens/mac-painel.png" alt="Painel do app no Mac" width="294">
+
+**Instalar**
+
+1. Baixe o **[Uso-do-Claude-mac.zip](https://github.com/italomt/uso-claude-widget/releases/latest/download/Uso-do-Claude-mac.zip)** e abra o zip.
+2. Arraste o **Uso do Claude** pra pasta **Aplicativos**.
+3. Na primeira vez, clique com o **botão direito** no app › **Abrir** › **Abrir**. O Mac avisa que o desenvolvedor não foi identificado porque o app não é assinado pela Apple (isso custa US$ 99 por ano); o código está todo aqui no repositório.
+4. Clique no ícone que aparece na barra de menu › **Adicionar conta**. O login do Claude abre no navegador: entre, clique em **Autorizar**, copie o código e cole no app. Repita pra cada conta.
+
+**Como usar**
+
+- **Marcar uma conta** no resumo faz ela aparecer na barra. Sem nenhuma marcada, a barra mostra a mais cheia.
+- **↻** lê de novo na hora. Sozinho, o app lê no máximo a cada 5 minutos.
+- **Botão direito num cartão** remove a conta.
+- **Abrir junto com o Mac** fica no fim do painel.
+- Na primeira leitura depois de uma atualização do app, o Mac pode pedir pra liberar o acesso ao Chaveiro: clique em **Sempre permitir**.
+
+Funciona no macOS 13 ou mais novo, em Mac com Apple Silicon ou Intel. O código fica em [`mac/`](mac/); pra montar você mesmo, rode `mac/montar.sh` (precisa das ferramentas de linha de comando do Xcode).
+
 ## Privacidade
 
-- O login fica **só no Chaveiro do seu iPhone**.
+- O login fica **só no Chaveiro do seu iPhone** (ou do seu Mac, no app da barra de menu).
 - A consulta vai **direto à Anthropic**. Nada passa por outro servidor.
 - O código é aberto: está tudo em [`Uso do Claude.js`](Uso%20do%20Claude.js).
 
